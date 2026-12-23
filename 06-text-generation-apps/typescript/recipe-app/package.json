@@ -4,7 +4,7 @@
   "description": "a simple application how to manage text completions with Azure OpenAI in Typescript",
   "main": "main.js",
   "scripts": {
-    "build": "rimraf build && tsc",
+    "build": "node -e \"require('node:fs').rmSync('build', { recursive: true, force: true })\" && tsc",
     "preserve": "npm run build",
     "start": "nodemon"
   },
@@ -22,12 +22,11 @@
     "typescript": "^5.3.3"
   },
   "dependencies": {
-  "@azure-rest/ai-inference": "latest",
-  "@azure/core-auth": "latest",
-  "@azure/core-sse": "latest",
+    "@azure-rest/ai-inference": "latest",
+    "@azure/core-auth": "latest",
+    "@azure/core-sse": "latest",
     "@azure/openai": "^1.0.0-beta.10",
-    "dotenv": "^16.3.1",
-    "rimraf": "^5.0.5"
+    "dotenv": "^16.3.1"
   },
   "nodemonConfig": {
     "watch": [
@@ -35,5 +34,10 @@
     ],
     "ext": "ts",
     "exec": "npx ts-node ./src/main.ts"
+  },
+  "overrides": {
+    "nodemon": {
+      "minimatch": "^11.0.8"
+    }
   }
 }

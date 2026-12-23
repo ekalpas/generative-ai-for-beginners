@@ -1,4 +1,4 @@
-import { OpenAIClient, AzureKeyCredential, ChatRequestMessage } from "@azure/openai";
+import { OpenAIClient, AzureKeyCredential, ChatRequestMessageUnion } from "@azure/openai";
 import * as dotenv from "dotenv";
 
 dotenv.config();
@@ -24,7 +24,7 @@ export async function main() {
 
     const promptText = `Show me ${numRecipes} recipes for a dish with the following ingredients: ${ingredients}. Per recipe, list all the ingredients used, no ${filter}: `;
 
-    const chatMessages: ChatRequestMessage[] = [
+    const chatMessages: ChatRequestMessageUnion[] = [
         {
             role: 'system',
             content: 'Hello, I am a recipe recommendation bot. I will recommend recipes based on the ingredients you provide me.'
@@ -49,7 +49,7 @@ export async function main() {
 
         const newPrompt = `Given ingredients at home: ${ingredients} and these generated recipes: ${oldPromptResult}, ${promptShoppingList}`;
 
-        const shoppingListMessages: ChatRequestMessage[] = [
+        const shoppingListMessages: ChatRequestMessageUnion[] = [
             {
                 role: 'system',
                 content: 'Here is your shopping list:'
