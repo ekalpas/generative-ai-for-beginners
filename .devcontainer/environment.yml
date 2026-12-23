@@ -1,10 +1,10 @@
 name: dev
 channels:
- - defaults
+  - defaults
 dependencies:
-- python=3.10.0
-- openai
-- python-dotenv
-- pip
-- pip:
-  - azure-ai-inference
+  - python=3.10.0
+  - openai
+  - python-dotenv
+  - pip
+  - pip:
+      - azure-ai-inference
